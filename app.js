@@ -147,6 +147,41 @@ function imageUrl(prompt, w, h, seed) {
   return `https://gen.pollinations.ai/image/${encodeURIComponent(prompt)}?${q.toString()}`;
 }
 
+const IMG_ENDPOINTS = (prompt, w, h) => [
+  `https://gen.pollinations.ai/image/${encodeURIComponent(prompt)}?model=flux&width=${w}&height=${h}`,
+  `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${w}&height=${h}&nologo=true`
+];
+
+async function grabImage(prompt, w, h, onStatus) {
+  let last = 'الصورة مجتش من الخدمة. جرب تاني.';
+  for (const u of IMG_ENDPOINTS(prompt, w, h)) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let r;
+      try { r = await fetch(u, { mode: 'cors' }); }
+      catch (e) { last = 'مش قادر أوصل لخدمة الصور. اتأكد من النت وجرب تاني.'; break; }
+      const ct = r.headers.get('content-type') || '';
+      if (r.ok && ct.startsWith('image/')) return await r.blob();
+      let j = null;
+      try { j = await r.json(); } catch (e) {}
+      const msg = (j && j.error && (j.error.message || j.error)) || '';
+      const wait = /Retry after (\d+)s/i.exec(String(msg));
+      if (wait) {
+        const s = Number(wait[1]);
+        last = `الخدمة المجانية بتسمح بصورة كل ٤٥ ثانية. استنى ${s} ثانية وجرب تاني.`;
+        if (attempt === 0 && s <= 60) {
+          if (onStatus) onStatus(`الخدمة مشغولة، بيستنى ${s} ثانية…`);
+          await new Promise(res => setTimeout(res, (s + 2) * 1000));
+          continue;
+        }
+        break;
+      }
+      last = 'الخدمة مشغولة دلوقتي. جرب تاني بعد شوية.';
+      break;
+    }
+  }
+  throw new Error(last);
+}
+
 async function enhancePrompt(arabic, styleWord) {
   const sys = 'أنت خبير في كتابة أوامر توليد الصور. حوّل الوصف العربي إلى وصف إنجليزي قصير (٣٠-٦٠ كلمة) مناسب لموديل صور: الموضوع، الإضاءة، الكادر، الجو، بدون أي كلام عن نصوص أو حروف. رد بالوصف الإنجليزي فقط بدون شرح.';
   try {
@@ -313,7 +348,7 @@ function setKind(kind) {
   $('#btnMake').textContent = kind === 'cover' ? 'اعمل التصميم' : 'ولّد الصورة';
   $('#makeHint').textContent = kind === 'cover'
     ? 'التصميم بيتعمل على تليفونك بخط عربي واضح، من غير أي علامة مائية.'
-    : 'الصورة بتتولد من خدمة مجانية. لو الوصف عربي هيترجم لأمر إنجليزي الأول عشان تطلع أحسن.';
+    : 'الصورة بتتولد من خدمة مجانية (صورة كل ٤٥ ثانية تقريبًا). لو الوصف عربي هيترجم لأمر إنجليزي الأول عشان تطلع أحسن.';
 }
 
 function addResult(html) {
@@ -324,6 +359,11 @@ function addResult(html) {
   return box;
 }
 
+function addError(msg) {
+  return addResult(`<div class="res-head"><span class="res-title">مشكلة</span></div>
+    <div class="res-body"><p class="hint err" style="margin:0">${esc(msg)}</p></div>`);
+}
+
 async function doImage() {
   const desc = $('#fDesc').value.trim();
   if (!desc) { toast('اكتب وصف الصورة الأول'); return; }
@@ -332,22 +372,29 @@ async function doImage() {
   try {
     const en = await enhancePrompt(desc, STYLE_WORDS[state.style] || '');
     const dims = state.size === 'story' ? [832, 1216] : state.size === 'portrait' ? [896, 1152] : state.size === 'cover' ? [1216, 832] : [1024, 1024];
-    const url = imageUrl(en, dims[0], dims[1]);
+    const blob = await grabImage(en, dims[0], dims[1], s => { btn.innerHTML = '<span class="spin"></span>' + s; });
+    const url = URL.createObjectURL(blob);
     const res = addResult(`
       <div class="res-head"><span class="res-title">صورة جديدة</span></div>
-      <div class="res-body"><img class="res-img" alt="${esc(desc)}" src="${esc(url)}"></div>
+      <div class="res-body"><img class="res-img" alt="${esc(desc)}" src="${url}"></div>
       <div class="res-actions">
-        <button class="btn-sm gold" data-dl="${esc(url)}">تحميل الصورة</button>
+        <button class="btn-sm gold" data-dl-blob="1">تحميل الصورة</button>
         <button class="btn-sm" data-copy="${esc(en)}">نسخ الوصف الإنجليزي</button>
         <button class="btn-sm" data-cover="${esc(url)}" data-cover-title="${esc(desc.slice(0, 60))}">حوّلها كوفر</button>
       </div>`);
+    const dl = res.querySelector('[data-dl-blob]');
+    dl.addEventListener('click', () => {
+      const a = document.createElement('a'); a.href = url; a.download = 'kashif-' + Date.now() + '.jpg';
+      document.body.appendChild(a); a.click(); a.remove(); toast('اتحفظت في التنزيلات');
+    });
     state.latest = { type: 'image', url, desc };
-    LS.set('ksf.latest', state.latest); renderHomeLatest();
-    const img = res.querySelector('img');
-    img.onerror = () => { res.querySelector('.res-body').innerHTML = '<p class="hint err">الصورة مجتش من الخدمة. جرب تاني، أو غيّر الوصف شوية.</p>'; };
+    window.__lastBlobUrl = url;
+    LS.set('ksf.latest', { type: 'text', text: desc, title: 'آخر صورة' });
+    renderHomeLatest();
     res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   } catch (e) {
-    toast(e.message || 'حصلت مشكلة');
+    addError(e.message || 'حصلت مشكلة');
+    toast(e.message || 'حصلت مشكلة', 4200);
   } finally {
     btn.disabled = false; setKind(state.kind);
   }
@@ -408,7 +455,8 @@ async function doText() {
     state.latest = { type: 'text', text: t, title: state.kind === 'ideas' ? 'أفكار بوستات' : 'خطة الأسبوع' };
     LS.set('ksf.latest', state.latest); renderHomeLatest();
   } catch (e) {
-    toast(e.message || 'حصلت مشكلة');
+    addError(e.message || 'حصلت مشكلة');
+    toast(e.message || 'حصلت مشكلة', 4200);
   } finally {
     btn.disabled = false; $('#btnWrite').textContent = 'اكتب';
   }
@@ -559,8 +607,9 @@ async function runTool(name, args) {
     case 'generate_image': {
       const en = await enhancePrompt(args.description || '', '');
       const shape = args.shape === 'story' ? [832, 1216] : args.shape === 'wide' ? [1216, 832] : [1024, 1024];
-      const url = imageUrl(en, shape[0], shape[1]);
-      return { ok: true, image_url: url, prompt_en: en };
+      const blob = await grabImage(en, shape[0], shape[1]);
+      const url = URL.createObjectURL(blob);
+      return { ok: true, image_url: url, prompt_en: en, note: 'الصورة ظهرت للمستخدم في الشات' };
     }
     case 'draft_message': {
       const txt = args.text || '';
@@ -880,6 +929,12 @@ function init() {
     $('#fFoot').value = 'إبراهيم خلف · أبوخليفة';
     setKind('cover'); go('studio');
     setTimeout(doCover, 120);
+  }
+  if (q.get('demo') === 'image') {
+    state.size = 'square'; state.style = 'premium';
+    $('#fDesc').value = 'A luxurious gold jewellery shop at dusk in an Egyptian village, warm lights, dark cinematic background, premium product photography';
+    setKind('image'); go('studio');
+    setTimeout(doImage, 120);
   }
 }
 
