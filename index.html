@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1428">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>كاشف — استوديو الذكاء الاصطناعي</title>
+<meta name="description" content="كاشف: استوديو تصميم ومساعد ذكي بالعربي، مجاني.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="icon.svg" alt="" class="brand-mark" width="34" height="34">
+    <div class="brand-text">
+      <span class="brand-name">كاشف</span>
+      <span class="brand-sub">استوديو ومساعد ذكي</span>
+    </div>
+  </div>
+  <button class="icon-btn" id="btnSettings" aria-label="الإعدادات" title="الإعدادات">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4"/><path fill="currentColor" d="m19.4 13.5 1.5 1.2-1.7 2.9-1.8-.7a7.6 7.6 0 0 1-1.6.9l-.3 1.9h-3.4l-.3-1.9a7.6 7.6 0 0 1-1.6-.9l-1.8.7-1.7-2.9 1.5-1.2a7.7 7.7 0 0 1 0-1.9L4.2 9.4l1.7-2.9 1.8.7c.5-.4 1-.7 1.6-.9l.3-1.9h3.4l.3 1.9c.6.2 1.1.5 1.6.9l1.8-.7 1.7 2.9-1.5 1.2c.1.3.1.6.1.9s0 .6-.1 1"/></svg>
+  </button>
+</header>
+
+<main id="main">
+
+  <!-- ============ HOME ============ -->
+  <section class="view" id="view-home" data-view="home">
+    <div class="hero">
+      <p class="hero-hi">أهلًا يا إبراهيم</p>
+      <h1 class="hero-title">اعمل إيه النهاردة؟</h1>
+      <p class="hero-sub" id="homeStatus">جاهز</p>
+    </div>
+
+    <div class="quick-grid">
+      <button class="quick" data-go="studio" data-kind="image">
+        <span class="q-ico"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#f5b301" d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1 .8-1.5 2-1.5h1.5A5.5 5.5 0 0 0 22 10.5C22 5.8 17.5 2 12 2M6.5 13a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg></span>
+        <span class="q-title">صورة بالذكاء الاصطناعي</span>
+        <span class="q-sub">اكتب الوصف وطلّع صورة</span>
+      </button>
+      <button class="quick" data-go="studio" data-kind="cover">
+        <span class="q-ico"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#4d84ff" d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-6l-4 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m2 3v2h12V7zm0 4v2h8v-2z"/></svg></span>
+        <span class="q-title">كوفر أو إعلان</span>
+        <span class="q-sub">تصميم جاهز بخط عربي</span>
+      </button>
+      <button class="quick" data-go="studio" data-kind="ideas">
+        <span class="q-ico"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#f5b301" d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2M9 19h6v2H9z"/></svg></span>
+        <span class="q-title">أفكار بوستات</span>
+        <span class="q-sub">عشر أفكار لصفحتك</span>
+      </button>
+      <button class="quick" data-go="studio" data-kind="weekly">
+        <span class="q-ico"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#4d84ff" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm12 8v10H5V10z"/></svg></span>
+        <span class="q-title">محتوى الأسبوع</span>
+        <span class="q-sub">خطة أسبوع كامل</span>
+      </button>
+    </div>
+
+    <button class="ask-bar" id="homeAsk">
+      <span class="ask-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#f5b301" d="m12 2 2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2zm6 12 1.1 2.9L22 18l-2.9 1.1L18 22l-1.1-2.9L14 18l2.9-1.1z"/></svg></span>
+      <span class="ask-txt">اسأل كاشف أي حاجة…</span>
+    </button>
+
+    <div class="card" id="homeLatest" hidden>
+      <div class="card-head">
+        <h2>آخر حاجة عملتها</h2>
+        <button class="link-btn" data-go="studio">الاستوديو</button>
+      </div>
+      <div id="homeLatestBody"></div>
+    </div>
+  </section>
+
+  <!-- ============ STUDIO ============ -->
+  <section class="view" id="view-studio" data-view="studio" hidden>
+    <h1 class="page-title">الاستوديو</h1>
+
+    <div class="tabs" id="kindTabs" role="tablist">
+      <button class="tab on" data-kind="image" role="tab">صورة</button>
+      <button class="tab" data-kind="cover" role="tab">كوفر / إعلان</button>
+      <button class="tab" data-kind="ideas" role="tab">أفكار</button>
+      <button class="tab" data-kind="weekly" role="tab">محتوى أسبوعي</button>
+    </div>
+
+    <!-- image + cover form -->
+    <div class="card" id="formVisual">
+      <div id="descWrap">
+        <label class="lbl" for="fDesc">الوصف</label>
+        <textarea id="fDesc" rows="3" placeholder="مثال: صورة فخمة لمحل دهب في أبوخليفة، إضاءة دافئة، خلفية داكنة"></textarea>
+      </div>
+
+      <div id="coverExtra" hidden>
+        <label class="lbl" for="fTitle">عنوان التصميم</label>
+        <input id="fTitle" type="text" placeholder="مثال: افتتاح فرع جديد">
+        <label class="lbl" for="fSub">سطر تحت العنوان</label>
+        <input id="fSub" type="text" placeholder="مثال: خصم 20% أول أسبوع">
+        <label class="lbl" for="fFoot">سطر تحت خالص</label>
+        <input id="fFoot" type="text" value="إبراهيم خلف · أبوخليفة">
+      </div>
+
+      <p class="lbl">المقاس</p>
+      <div class="chips" id="sizeChips"></div>
+
+      <p class="lbl">الستايل</p>
+      <div class="chips" id="styleChips"></div>
+
+      <button class="primary" id="btnMake">طلّع التصميم</button>
+      <p class="hint" id="makeHint"></p>
+    </div>
+
+    <!-- text form -->
+    <div class="card" id="formText" hidden>
+      <label class="lbl" for="tTopic">الموضوع</label>
+      <textarea id="tTopic" rows="3" placeholder="مثال: صفحة مباشر من أبوخليفة، أخبار القرية والخدمات"></textarea>
+      <p class="lbl">المنصة</p>
+      <div class="chips" id="platChips"></div>
+      <p class="lbl">الستايل</p>
+      <div class="chips" id="styleChips2"></div>
+      <button class="primary" id="btnWrite">اكتب</button>
+      <p class="hint" id="writeHint"></p>
+    </div>
+
+    <div id="results"></div>
+  </section>
+
+  <!-- ============ ASSISTANT ============ -->
+  <section class="view" id="view-chat" data-view="chat" hidden>
+    <h1 class="page-title">المساعد</h1>
+    <div id="chatLog" class="chat-log"></div>
+    <div id="planSlot"></div>
+  </section>
+
+  <!-- ============ MY STUFF ============ -->
+  <section class="view" id="view-mine" data-view="mine" hidden>
+    <h1 class="page-title">ملفي</h1>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>الملاحظات</h2>
+        <span class="count" id="notesCount">0</span>
+      </div>
+      <div class="inline-form">
+        <input id="noteInput" type="text" placeholder="اكتب ملاحظة واضغط إضافة">
+        <button class="ghost" id="btnAddNote">إضافة</button>
+      </div>
+      <ul class="list" id="notesList"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>المواعيد</h2>
+        <span class="count" id="eventsCount">0</span>
+      </div>
+      <div class="inline-form">
+        <input id="evTitle" type="text" placeholder="اسم الموعد">
+        <input id="evDate" type="date">
+        <input id="evTime" type="time">
+        <button class="ghost" id="btnAddEvent">إضافة</button>
+      </div>
+      <ul class="list" id="eventsList"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>أدوات المساعد</h2></div>
+      <p class="hint">كل أداة تختار تشتغل لوحدها، أو تسألك الأول، أو تكون متوقفة.</p>
+      <div id="toolModes"></div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button class="tabbtn on" data-go="home">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11h3v9h6v-6h2v6h6v-9h3z"/></svg>
+    <span>الرئيسية</span>
+  </button>
+  <button class="tabbtn" data-go="studio">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1 .8-1.5 2-1.5h1.5A5.5 5.5 0 0 0 22 10.5C22 5.8 17.5 2 12 2M6.5 13a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg>
+    <span>الاستوديو</span>
+  </button>
+  <button class="tabbtn" data-go="chat">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2z"/></svg>
+    <span>المساعد</span>
+  </button>
+  <button class="tabbtn" data-go="mine">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9m0 2c-4.4 0-8 2.4-8 5.5V21h16v-1.5c0-3.1-3.6-5.5-8-5.5"/></svg>
+    <span>ملفي</span>
+  </button>
+</nav>
+
+<div class="composer" id="composer" hidden>
+  <textarea id="chatInput" rows="1" placeholder="اكتب طلبك… مثال: اعمل لي ملاحظة إن بكرة اجتماع الساعة ٨"></textarea>
+  <button class="send" id="btnSend" aria-label="إرسال">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg>
+  </button>
+</div>
+
+<!-- settings sheet -->
+<div class="sheet" id="settingsSheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-body">
+    <div class="sheet-head">
+      <h2>الإعدادات</h2>
+      <button class="icon-btn" data-close aria-label="إغلاق">✕</button>
+    </div>
+
+    <label class="lbl" for="keyInput">مفتاح Gemini</label>
+    <input id="keyInput" type="password" inputmode="text" autocomplete="off" spellcheck="false" placeholder="AIza…">
+    <p class="hint">المفتاح بيتحفظ على تليفونك بس، ومش بيتبعت لأي حد غير جوجل. تقدر تجيبه مجانًا من <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></p>
+    <button class="primary" id="btnSaveKey">حفظ واختبار المفتاح</button>
+    <p class="hint" id="keyStatus"></p>
+
+    <div class="sep"></div>
+    <p class="lbl">الموديل</p>
+    <p class="hint" id="modelInfo">لسه محددناش</p>
+
+    <div class="sep"></div>
+    <button class="danger" id="btnReset">مسح كل البيانات من التليفون</button>
+    <p class="hint">ده بيمسح المفتاح والملاحظات والمواعيد. مفيش حاجة بتتحفظ عند حد تاني.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
