@@ -367,6 +367,7 @@ function addError(msg) {
 async function doImage() {
   const desc = $('#fDesc').value.trim();
   if (!desc) { toast('اكتب وصف الصورة الأول'); return; }
+  if (!state.key) toast('من غير المفتاح الوصف هيتنفذ زي ما هو، والنتيجة بتكون أقل دقة');
   const btn = $('#btnMake');
   btn.disabled = true; btn.innerHTML = '<span class="spin"></span>بيتولد…';
   try {
@@ -435,6 +436,7 @@ const PLAT_LABEL = { facebook: 'فيسبوك', story: 'ستوري', whatsapp: '�
 async function doText() {
   const topic = $('#tTopic').value.trim();
   if (!topic) { toast('اكتب الموضوع الأول'); return; }
+  if (!state.key) { toast('الكتابة محتاجة مفتاح Gemini'); openSettings(); return; }
   const btn = $('#btnWrite');
   btn.disabled = true; btn.innerHTML = '<span class="spin"></span>بيكتب…';
   try {
@@ -919,7 +921,6 @@ function init() {
   });
 
   go('home');
-  if (!state.key && !LS.get('ksf.seen', false)) { LS.set('ksf.seen', true); setTimeout(openSettings, 600); }
 
   // dev/demo hook: ?demo=cover renders a sample cover for visual checks
   const q = new URLSearchParams(location.search);
