@@ -919,6 +919,7 @@ function init() {
   });
 
   go('home');
+  if (!state.key && !LS.get('ksf.seen', false)) { LS.set('ksf.seen', true); setTimeout(openSettings, 600); }
 
   // dev/demo hook: ?demo=cover renders a sample cover for visual checks
   const q = new URLSearchParams(location.search);
